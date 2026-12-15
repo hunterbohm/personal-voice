@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 import subprocess
 import sys
 from pathlib import Path
@@ -47,8 +48,8 @@ def _release_paths() -> list[Path]:
 def main() -> int:
     issues = scan_paths(REPO_ROOT, _release_paths())
     if issues:
-        for path, category in issues:
-            print(f"FAIL {category}: {path}")
+        for category, count in sorted(Counter(category for _, category in issues).items()):
+            print(f"FAIL {category}: {count}")
         print(f"privacy check failed: {len(issues)} issue(s)")
         return 1
     print("privacy check passed")
